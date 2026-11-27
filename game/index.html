@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Island Ring Rally v3</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1420; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #overlay {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(4, 12, 20, 0.45); font-family: system-ui, sans-serif; z-index: 5;
+  }
+  .panel {
+    max-width: 640px; width: calc(100% - 48px); max-height: calc(100% - 40px); overflow: auto;
+    background: rgba(8, 20, 32, 0.92); border: 1px solid rgba(140, 200, 240, 0.35);
+    border-radius: 14px; padding: 22px 26px; color: #eaf6ff;
+  }
+  .panel h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: 1px; }
+  .panel h1 span { color: #ffd76a; }
+  .tag { margin: 4px 0 12px; color: #b9d9ee; font-size: 14px; line-height: 1.45; }
+  .sorties { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .sortie {
+    text-align: left; background: rgba(30, 60, 90, 0.65); color: #eaf6ff; cursor: pointer;
+    border: 1px solid rgba(140, 200, 240, 0.3); border-radius: 10px; padding: 10px 12px;
+    font-family: inherit;
+  }
+  .sortie:hover { background: rgba(46, 92, 134, 0.8); }
+  .sortie strong { display: block; font-size: 14px; margin-bottom: 3px; }
+  .sortie span { font-size: 12px; color: #b9d9ee; line-height: 1.35; display: block; }
+  .bests { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .bests th, .bests td { text-align: left; padding: 4px 6px; border-bottom: 1px solid rgba(140, 200, 240, 0.16); }
+  .keys { font-size: 12px; color: #8fb8d4; margin-top: 12px; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Island Ring Rally v3: fly a prop plane through glowing rings over a tropical archipelago and land on the island strip"></canvas>
+<div id="overlay"></div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
