@@ -111,18 +111,20 @@ export function buildPlaneModel(faces, lines, p, bodyCol, trimCol, propSpin) {
     return [p.x + f2 * sh + r1 * ch, p.y + u2, p.z - f2 * ch + r1 * sh];
   }
   const quad = (a, b, c, d, fill) => faces.push({ pts: [T(...a), T(...b), T(...c), T(...d)], depth: 0, fill });
-  // Fuselage: a tapered box from tail (-9) to nose (8).
-  quad([-9, -1.2, -1.2], [8, -1.2, -1.2], [8, 1.4, -1.2], [-9, 1.6, -1.2], bodyCol); // left? (r=-1.2 side)
-  quad([8, -1.2, 1.2], [-9, -1.2, 1.2], [-9, 1.6, 1.2], [8, 1.4, 1.2], bodyCol);
-  quad([-9, 1.6, -1.2], [8, 1.4, -1.2], [8, 1.4, 1.2], [-9, 1.6, 1.2], trimCol); // top
-  quad([8, -1.2, -1.2], [-9, -1.2, -1.2], [-9, -1.2, 1.2], [8, -1.2, 1.2], bodyCol); // belly
-  // Canopy.
-  quad([0.5, 1.4, -1.0], [4.5, 1.5, -1.0], [4.5, 1.5, 1.0], [0.5, 1.4, 1.0], '#bfe3ef');
-  // Main wing.
-  quad([-0.5, 0.1, -13.5], [3.5, 0.1, -13.5], [3.5, 0.1, 13.5], [-0.5, 0.1, 13.5], trimCol);
+  // Local points are [forward, right, up]. Fuselage box: tail f=-9, nose f=8,
+  // sides r=±1.2, belly u=-1.2, deck u=1.5.
+  quad([-9, -1.2, -1.2], [8, -1.2, -1.2], [8, -1.2, 1.5], [-9, -1.2, 1.5], bodyCol); // left side
+  quad([8, 1.2, -1.2], [-9, 1.2, -1.2], [-9, 1.2, 1.5], [8, 1.2, 1.5], bodyCol); // right side
+  quad([-9, -1.2, 1.5], [8, -1.2, 1.5], [8, 1.2, 1.5], [-9, 1.2, 1.5], trimCol); // deck
+  quad([8, -1.2, -1.2], [-9, -1.2, -1.2], [-9, 1.2, -1.2], [8, 1.2, -1.2], bodyCol); // belly
+  quad([8, -1.2, -1.2], [8, 1.2, -1.2], [8, 1.2, 1.5], [8, -1.2, 1.5], '#93331f'); // nose
+  // Canopy glass on the deck, ahead of the wing.
+  quad([0.5, -1.0, 1.5], [4.5, -1.0, 1.7], [4.5, 1.0, 1.7], [0.5, 1.0, 1.5], '#bfe3ef');
+  // Main wing: spans the r axis.
+  quad([-0.5, -13.5, 0.1], [3.5, -13.5, 0.1], [3.5, 13.5, 0.1], [-0.5, 13.5, 0.1], trimCol);
   // Tailplane + fin.
-  quad([-9.5, 0.6, -6], [-7.5, 0.6, -6], [-7.5, 0.6, 6], [-9.5, 0.6, 6], trimCol);
-  quad([-9.5, 0.5, 0], [-7.8, 0.5, 0], [-8.2, 5.2, 0], [-9.8, 5.2, 0], bodyCol);
+  quad([-9.5, -6, 0.6], [-7.5, -6, 0.6], [-7.5, 6, 0.6], [-9.5, 6, 0.6], trimCol);
+  quad([-9.5, 0, 0.5], [-7.8, 0, 0.5], [-8.2, 0, 5.2], [-9.8, 0, 5.2], bodyCol);
   // Propeller: two blurred blades at the nose.
   const pa = propSpin || 0;
   for (const s of [0, Math.PI / 2]) {
@@ -134,7 +136,7 @@ export function buildPlaneModel(faces, lines, p, bodyCol, trimCol, propSpin) {
     });
   }
   // Wheels.
-  lines.push({ a: T(2.5, -2.8, -2.6), b: T(2.5, -2.8, 2.6), color: '#222', width: 2 });
+  lines.push({ a: T(2.5, -2.6, -2.6), b: T(2.5, 2.6, -2.6), color: '#222', width: 2 });
 }
 
 export function drawClouds(ctx, world, project, pal, sky) {

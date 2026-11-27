@@ -61,7 +61,8 @@ function makeCamera(pos, look, bankDeg) {
   let rx = -fz, ry = 0, rz = fx;
   const rl = Math.hypot(rx, ry, rz) || 1;
   rx /= rl; ry /= rl; rz /= rl;
-  let ux = fy * rz - fz * ry, uy = fz * rx - fx * rz, uz = fx * ry - fy * rx;
+  // up = right × forward (the order matters: the other way flips the world)
+  let ux = ry * fz - rz * fy, uy = rz * fx - rx * fz, uz = rx * fy - ry * fx;
   const bank = (bankDeg * Math.PI) / 180 * 0.45;
   const cb = Math.cos(bank), sb = Math.sin(bank);
   const rx2 = rx * cb + ux * sb, ry2 = ry * cb + uy * sb, rz2 = rz * cb + uz * sb;

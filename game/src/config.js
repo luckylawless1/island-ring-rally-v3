@@ -22,7 +22,7 @@ export const PLANE = {
   stallSpeed: 23,
   accel: 9.5, // m/s^2 at full throttle
   dragK: 0.0016,
-  turnRateAtBank: 0.028, // rad/s per degree of bank, scaled by speed factor
+  turnRateAtBank: 0.85, // heading rad/s per radian of bank, scaled by speed factor
   maxBank: 62, // degrees
   maxPitch: 34, // degrees
   fuelCapacity: 100,
